@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI in Banking Intelligence</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 60px 80px;
+            color: #1d1d1f;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 1300px; margin: 0 auto; }
+
+        .header { margin-bottom: 48px; }
+        .header .label {
+            font-size: 12px; font-weight: 600; letter-spacing: 3px;
+            text-transform: uppercase; color: #86868b; margin-bottom: 14px;
+        }
+        .header h1 {
+            font-size: 60px; font-weight: 700; color: #000000;
+            letter-spacing: -2.5px; line-height: 1.05; margin-bottom: 18px;
+        }
+        .header .date {
+            font-size: 17px; font-weight: 400; color: #6e6e73; letter-spacing: 0.3px;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, #ff2d55 0%, #ff2d55 80px, #e5e5e5 80px);
+            margin-bottom: 48px;
+        }
+
+        .highlights {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-bottom: 56px;
+        }
+        .highlight-card {
+            padding: 36px 32px; background: #f5f5f7;
+            border-radius: 20px; position: relative; overflow: hidden;
+        }
+        .highlight-card .number {
+            font-size: 56px; font-weight: 700;
+            color: #e5e5e7; line-height: 1; margin-bottom: 12px; letter-spacing: -2px;
+        }
+        .highlight-card h3 {
+            font-size: 11px; font-weight: 600; letter-spacing: 2px;
+            text-transform: uppercase; color: #ff2d55; margin-bottom: 16px;
+        }
+        .highlight-card .title {
+            font-size: 16px; font-weight: 600; color: #000000;
+            margin-bottom: 14px; line-height: 1.4; letter-spacing: -0.2px;
+            word-break: break-word;
+        }
+        .highlight-card p {
+            font-size: 14px; line-height: 1.65; color: #6e6e73; font-weight: 400;
+        }
+
+        .columns {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 48px; margin-bottom: 56px;
+        }
+        .column h2 {
+            font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+            text-transform: uppercase; color: #000000; margin-bottom: 28px;
+            padding-bottom: 18px; border-bottom: 1.5px solid #e5e5e5;
+        }
+        .column table { width: 100%; border-collapse: collapse; }
+        .column tr { border-bottom: 1px solid #f0f0f0; }
+        .column tr:last-child { border-bottom: none; }
+        .column td {
+            padding: 14px 0; font-size: 13px; line-height: 1.6; vertical-align: top;
+        }
+        .column td:first-child {
+            font-weight: 600; color: #1d1d1f; white-space: nowrap;
+            padding-right: 12px; width: 1%;
+        }
+        .column td:last-child { color: #4a4a4a; }
+        .column .empty-note {
+            color: #6e6e73;
+            font-style: italic;
+            font-weight: 600;
+            white-space: normal;
+        }
+
+        .footer {
+            padding-top: 32px; border-top: 1px solid #e5e5e5;
+        }
+        .footer .sources { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        .footer .sources span {
+            font-size: 12px; font-weight: 500; color: #86868b; letter-spacing: 0.5px;
+        }
+        .footer .sources span:not(:last-child)::after {
+            content: " ·"; color: #d2d2d7; margin-left: 10px;
+        }
+        .footer .meta { font-size: 12px; color: #a1a1a6; letter-spacing: 0.2px; }
+
+        @media (max-width: 1100px) {
+            body { padding: 40px 50px; }
+            .highlights, .columns { grid-template-columns: 1fr; }
+            .header h1 { font-size: 44px; }
+            .highlight-card .number { font-size: 42px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="label">Daily Intelligence Feed</div>
+            <h1>AI in Banking<br>Intelligence</h1>
+            <div class="date">{DATE} &nbsp;&middot;&nbsp; Past 24 Hours</div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="highlights">
+            {HIGHLIGHT_CARDS}
+        </div>
+
+        <div class="columns">
+            <div class="column">
+                <h2>Regulatory Response</h2>
+                <table>
+                    {REG_ROWS}
+                </table>
+            </div>
+            <div class="column">
+                <h2>Tech Breakthroughs</h2>
+                <table>
+                    {TECH_ROWS}
+                </table>
+            </div>
+            <div class="column">
+                <h2>Market Implications</h2>
+                <table>
+                    {MKT_ROWS}
+                </table>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="sources">
+                {SOURCE_SPANS}
+            </div>
+            <div class="meta">Sources vetted: {SRC_COUNT} &nbsp;&middot;&nbsp; Powered by: AI Intelligence Analyst</div>
+        </div>
+    </div>
+</body>
+</html>

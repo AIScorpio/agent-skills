@@ -1,0 +1,4 @@
+interface:
+  display_name: "Daily AI Banking Intelligence"
+  short_description: "Verified AI banking reports"
+  default_prompt: "Run the daily AI banking intelligence pipeline for today."
